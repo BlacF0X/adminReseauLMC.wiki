@@ -28,3 +28,12 @@ En choississant l'option 2 on peut voir les interfaces disponibles. Et ensuite s
 - IPV6 : _No_
 - New IPV6 address : _Enter_
 - DHCP Server : _No_
+- Revert to HTTP : _No_
+
+**LAN** : 
+
+- DHCP : _No_
+- IP : _172.31.80.217/24_
+- IPV6 : _No_
+- DHCP Server : _No_
+- Revert to HTTP : _No_
