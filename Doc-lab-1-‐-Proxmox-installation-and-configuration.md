@@ -21,4 +21,10 @@ Arrivé à ce terminal on peut assigner et configurer chaque interfaces (WAN, LA
 
 En choississant l'option 2 on peut voir les interfaces disponibles. Et ensuite sélectionner celle que l'ont veut configurer.
 
+**WAN** : 
 
+- IP : 172.31.90.17/24
+- Default gateway : _Yes_
+- IPV6 : _No_
+- New IPV6 address : _Enter_
+- DHCP Server : _No_
