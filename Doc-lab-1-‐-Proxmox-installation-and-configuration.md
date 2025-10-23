@@ -37,3 +37,16 @@ En choississant l'option 2 on peut voir les interfaces disponibles. Et ensuite s
 - IPV6 : _No_
 - DHCP Server : _No_
 - Revert to HTTP : _No_
+
+Maintenant nous avons accès au pfsens à l'adresse : 
+
+En étant sur Linux, nous avons donc du installer Remmina qui donne la possibilité de se connecter à un bureau distant. 
+https://remmina.org/
+
+<img width="1559" height="591" alt="image" src="https://github.com/user-attachments/assets/483263a0-87f4-431d-8668-f0f067765524" />
+<img width="733" height="520" alt="image" src="https://github.com/user-attachments/assets/0c048007-bb3b-4afd-8e62-5e1b20b4fe70" />
+
+
+
+
+
