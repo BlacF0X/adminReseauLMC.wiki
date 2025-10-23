@@ -1,1 +1,19 @@
 Welcome to the adminReseauLMC wiki!
+
+Names of students : 
+
+- Breitenstein Lucas
+- Stocq Martin 
+- Mertens Corentin 
+
+
+Installation de pfsense : 
+
+
+On se rend dans la console du Firewall (fnws1701) via l'Hyp04. On procède à l'installation de pfsense sur celui-ci. 
+On configure l'ip statique : _**172.31.90.17**_, la default gateway et DNS sont similaires : **_172.31.90.254_**.
+
+<img width="995" height="552" alt="image" src="https://github.com/user-attachments/assets/ee027c50-75ac-4e35-9363-3d2ea903d2a0" />
+
+Arrivé à ce terminal on peut assigner et configurer chaque interfaces (WAN, LAN, OPT1).
+
