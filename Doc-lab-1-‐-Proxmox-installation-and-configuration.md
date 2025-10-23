@@ -47,6 +47,6 @@ https://remmina.org/
 <img width="733" height="520" alt="image" src="https://github.com/user-attachments/assets/0c048007-bb3b-4afd-8e62-5e1b20b4fe70" />
 
 
-
+Apres cela nous nous connectons a pfsense :
 
 
