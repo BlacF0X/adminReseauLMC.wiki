@@ -17,3 +17,8 @@ On configure l'ip statique : _**172.31.90.17**_, la default gateway et DNS sont 
 
 Arrivé à ce terminal on peut assigner et configurer chaque interfaces (WAN, LAN, OPT1).
 
+<img width="995" height="552" alt="image" src="https://github.com/user-attachments/assets/b14c4469-b97b-401a-9526-1e9d95b820f7" />
+
+En choississant l'option 2 on peut voir les interfaces disponibles. Et ensuite sélectionner celle que l'ont veut configurer.
+
+
