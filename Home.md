@@ -1,1 +1,5 @@
-Welcome to the adminReseauLMC wiki!
+Team members: 
+
+- Lucas Breitenstein
+- Martin Stocq
+- Corentin Mertens
