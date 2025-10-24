@@ -80,4 +80,64 @@ Et enfin, le serveur DHCP qui aura une pool range de 10.17.0.50 à 10.17.0.100.
 
 ATTENTION à bien changer le DHCP Backend en Kea DHCP (dans advanced/networking).
 
-<img src="https://github.com/user-attachments/assets/3e35c494-aadd-4ab9-b011-d70d5bc03627" alt="image-19" style="max-width:800px; width:100%; height:auto; display
+<img src="https://github.com/user-attachments/assets/3e35c494-aadd-4ab9-b011-d70d5bc03627" alt="image-19" style="max-width:800px; width:100%; height:auto; display:block; margin:auto;" />
+
+<img src="https://github.com/user-attachments/assets/bcd03c74-6f8f-4252-9ef3-458bdfe5d1cc" alt="image-6" style="max-width:800px; width:100%; height:auto; display:block; margin:auto;" />
+
+Le Firewall est bien configuré et prêt. 
+
+## Installation de Proxmox sur hyps1701
+
+<img src="https://github.com/user-attachments/assets/00001e1c-d353-43a8-8344-4d8f9e7cefe6" alt="image-7" style="max-width:800px; width:100%; height:auto; display:block; margin:auto;" />
+
+Attention à bien mettre la target disk en 8.00 GB
+
+<img src="https://github.com/user-attachments/assets/5edbede3-8f39-4f24-ad3d-f7b85d09f115" alt="image-8" style="max-width:800px; width:100%; height:auto; display:block; margin:auto;" />
+
+Créer son mot de passe et adresse mail. 
+
+<img src="https://github.com/user-attachments/assets/5257df3a-4523-4ae6-8c89-2bc96aa9c4d5" alt="Screenshot from 2025-10-23 16-18-21" style="max-width:800px; width:100%; height:auto; display:block; margin:auto;" />
+
+Management Network Configuration 
+
+Attention à bien changer le hostname(FQDN) et l'ip address.
+
+<img src="https://github.com/user-attachments/assets/2e7fbacb-6e8a-460e-98cc-12327d84e99c" alt="image-9" style="max-width:800px; width:100%; height:auto; display:block; margin:auto;" />
+
+Récapitulatif des informations de configuration : 
+
+<img src="https://github.com/user-attachments/assets/1f11becf-e7b5-4c71-be25-c0c64f870d7c" alt="image-10" style="max-width:800px; width:100%; height:auto; display:block; margin:auto;" />
+
+On se connecte à la nouvelle adresse donnée juste après l'installation dans le terminal 
+
+<img src="https://github.com/user-attachments/assets/7b61e211-63ca-4cf7-b1f1-a25c0d184f3f" alt="image-11" style="max-width:800px; width:100%; height:auto; display:block; margin:auto;" />
+
+Un fois connecté à l'adresse via pfsense (172.31.80.17:8006).  
+Se connecter mettant root comme identifiant et en laissant linux PAM.
+
+<img src="https://github.com/user-attachments/assets/acd47cf3-4fdf-4605-88e5-caca423a26f0" alt="image-12" style="max-width:800px; width:100%; height:auto; display:block; margin:auto;" />
+
+Création d'un linux bridge sur l'hyperviseur.
+
+<img src="https://github.com/user-attachments/assets/1a641f51-46e1-4565-9879-18f793d07935" alt="image-13" style="max-width:800px; width:100%; height:auto; display:block; margin:auto;" />
+
+Configuration du stockage en mirroir 
+
+<img src="https://github.com/user-attachments/assets/c88dc63f-d9c8-4e57-a186-ec9fe876f24d" alt="image-14" style="max-width:800px; width:100%; height:auto; display:block; margin:auto;" />
+
+Aller dans le disque local de l'hyperviseur
+On télécharge l'image de l'ISO sur la machine même. 
+
+<img src="https://github.com/user-attachments/assets/3eb4dc3c-409d-4ba2-b280-d2f01ac11326" alt="image-15" style="max-width:800px; width:100%; height:auto; display:block; margin:auto;" />
+
+Création du linux vlan 
+
+<img src="https://github.com/user-attachments/assets/3e8eaa45-1902-48b4-b097-babacc716aef" alt="image-17" style="max-width:800px; width:100%; height:auto; display:block; margin:auto;" />
+
+Ping de 10.17.0.254
+
+<img src="https://github.com/user-attachments/assets/e033eaae-6455-45db-b004-e8045f765032" alt="image-18" style="max-width:800px; width:100%; height:auto; display:block; margin:auto;" />
+
+Création de la VM 
+
+<img src="https://github.com/user-attachments/assets/4f757cdf-d918-4bf4-8a33-a8958eeaed4d" alt="image-20" style="max-width:800px; width:100%; height:auto; display:block; margin:auto;" />
