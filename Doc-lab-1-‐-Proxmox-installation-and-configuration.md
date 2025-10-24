@@ -10,7 +10,9 @@ Students:
 
 ## Network diagram
 
-pfSense Installation
+<img width="3070" height="1813" alt="diagrameAdRes" src="https://github.com/user-attachments/assets/721a0a0e-cdae-46e3-bdb3-1f3a3c7c2e54" />
+
+## pfSense Installation
 
 We access the firewall console (fnws1701) via Hyp04 and proceed with the installation of pfSense.
 The static IP is set to 172.31.90.17, while both the default gateway and DNS are 172.31.90.254.
