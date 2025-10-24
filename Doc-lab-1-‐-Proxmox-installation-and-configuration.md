@@ -10,7 +10,8 @@ Students:
 
 ## Network diagram
 
-<img width="3070" height="1813" alt="diagrameAdRes" src="https://github.com/user-attachments/assets/721a0a0e-cdae-46e3-bdb3-1f3a3c7c2e54" />
+<img src="https://github.com/user-attachments/assets/721a0a0e-cdae-46e3-bdb3-1f3a3c7c2e54" alt="diagrameAdRes" style="max-width:900px; width:100%; height:auto; display:block; margin:auto;" />
+
 
 ## pfSense Installation
 
