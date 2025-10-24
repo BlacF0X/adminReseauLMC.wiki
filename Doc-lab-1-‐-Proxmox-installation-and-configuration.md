@@ -8,6 +8,8 @@ Students:
 
     Mertens Corentin
 
+## Network diagram
+
 pfSense Installation
 
 We access the firewall console (fnws1701) via Hyp04 and proceed with the installation of pfSense.
