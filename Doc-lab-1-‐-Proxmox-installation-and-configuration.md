@@ -45,6 +45,7 @@ https://remmina.org/
 
 <img width="1559" height="591" alt="image" src="https://github.com/user-attachments/assets/483263a0-87f4-431d-8668-f0f067765524" />
 <img width="733" height="520" alt="image" src="https://github.com/user-attachments/assets/0c048007-bb3b-4afd-8e62-5e1b20b4fe70" />
+
 Nous somme connecté sur le jumpserver via notre identifiant _stu17_ et notre mot de passe.
 
 
