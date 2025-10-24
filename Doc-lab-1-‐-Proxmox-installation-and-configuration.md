@@ -141,3 +141,9 @@ Ping de 10.17.0.254
 Création de la VM 
 
 <img src="https://github.com/user-attachments/assets/4f757cdf-d918-4bf4-8a33-a8958eeaed4d" alt="image-20" style="max-width:800px; width:100%; height:auto; display:block; margin:auto;" />
+
+
+UPDATE  : 
+
+
+Nous sommes bloqués sur l'étape de choix d'image lors de l'installation de Debian sur la VM. On soupçonne que c'est un problème de connexion à internet mais on ne trouve pas encore le problème. 
