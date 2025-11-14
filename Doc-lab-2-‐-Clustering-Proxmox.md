@@ -107,7 +107,7 @@ Ce pont joue le rôle de commutateur virtuel. Option VLAN aware à activer. Pas 
 | :------------ | :-------- | :----------------------------------------------------- |
 | Nom           | vmnets    | Identifiant du pont                                    |
 | Ports du pont | ens19     | Interface physique connectée à stuVmNet                |
-| VLAN aware    | ☑️ (Coché) | Permet la gestion et le tri du trafic VLAN             |
+| VLAN aware    | (Coché) | Permet la gestion et le tri du trafic VLAN             |
 
 **hyp-2**
 
@@ -115,7 +115,7 @@ Ce pont joue le rôle de commutateur virtuel. Option VLAN aware à activer. Pas 
 | :------------ | :-------- | :----------------------------------------------------- |
 | Nom           | vmnets    | Identifiant du pont                                    |
 | Ports du pont | ens19     | Interface physique connectée à stuVmNet                |
-| VLAN aware    | ☑️ (Coché) | Permet la gestion et le tri du trafic VLAN             |
+| VLAN aware    | (Coché) | Permet la gestion et le tri du trafic VLAN             |
 
 Voici les bridges Linux configurés :
 
