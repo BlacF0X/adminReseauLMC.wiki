@@ -175,6 +175,10 @@ Then configure the cluster to use the migration network during migrations:
 
 <img alt="Screenshot_from_2025-11-14_14-42-47" src="https://github.com/user-attachments/assets/248c5052-3640-40e2-a6c3-253c061106ea" />
 
+<img  alt="image" src="https://github.com/user-attachments/assets/8eb213e8-b83b-4159-977f-86715cc493ec" />
+
+
+<img alt="image" src="https://github.com/user-attachments/assets/b6d16ba1-b34f-43e6-a6a7-c5ad36f478f2" />
 
 
 ---
