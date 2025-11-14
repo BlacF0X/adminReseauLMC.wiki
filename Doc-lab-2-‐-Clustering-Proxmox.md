@@ -23,6 +23,8 @@ IP  : 172.31.80.117/24 (nous ajoutons 100 au dernier octet de l'IP du premier hy
 Gateway et DNS Server restent 172.31.80.254 ( on ne le change pas )
 
 ![image](https://github.com/user-attachments/assets/1ae432eb-d96c-4268-ad0b-7bb9692ccd7c)
+![image](https://github.com/user-attachments/assets/843c9c82-c714-47bd-9a1b-1ce67ab3854e)
+
 
 ## Tableau des Interfaces Réseau
 
@@ -115,14 +117,25 @@ hyp-2
 
 Ce pont agira comme un commutateur virtuel pour toutes vos machines virtuelles. En activant l'option "VLAN aware", il pourra trier et diriger le trafic vers les VMs en fonction des étiquettes VLAN. Il n'a pas besoin de sa propre adresse IP, car il ne fait que transmettre le trafic.
 
-1.  Allez dans `Réseau` > `Créer` > `Pont Linux`.
-2.  Remplissez les champs comme suit :
+1.  Remplissez les champs comme suit :
+
+hyp-1
 
 | Champ                | Valeur              | Rôle                                                 |
 | :------------------- | :------------------ | :--------------------------------------------------- |
-| **Nom**              | `vmNet`             | Identifiant du pont.                                 |
-| **Ports du pont**      | `ensZ`              | L'interface physique connectée au réseau `stuVmNet`. |
+| **Nom**              | `vmnets`             | Identifiant du pont.                                 |
+| **Ports du pont**      | `ens19`              | L'interface physique connectée au réseau `stuVmNet`. |
 | **VLAN aware**       | `☑️ (Coché)`         | Permet au pont de comprendre et gérer les VLANs.     |
+
+hyp-2
+
+| Champ                | Valeur              | Rôle                                                 |
+| :------------------- | :------------------ | :--------------------------------------------------- |
+| **Nom**              | `vmnets`             | Identifiant du pont.                                 |
+| **Ports du pont**      | `ens19`              | L'interface physique connectée au réseau `stuVmNet`. |
+| **VLAN aware**       | `☑️ (Coché)`         | Permet au pont de comprendre et gérer les VLANs.     |
+
+
 
 ***
 
