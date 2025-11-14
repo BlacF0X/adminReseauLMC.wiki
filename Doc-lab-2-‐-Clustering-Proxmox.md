@@ -162,4 +162,46 @@ Cluster Network (migration) (10.250.1.17/24).
 
 <img  alt="image" src="https://github.com/user-attachments/assets/a7684184-f7e5-4a02-8998-23a2d983fa90" />
 
+apres on Configurer le cluster pour utiliser le réseau de migration lors d'une migration
+centre de données > Options > Paramètres de migration 
+
+<img  alt="image" src="https://github.com/user-attachments/assets/cbf0ccd3-1333-4c92-a087-360bb82a5307" />
+
+## Configuration du SAN 
+
+### 1. Créer une nouvelle cible iSCSI
+
+- `Centre de données > Stockage > Ajouter > iSCSI`
+- Saisir "Portal" : `10.250.0.204`
+- Vérifier que "Nœuds" est réglé sur `Tous (Aucune restriction)`
+
+<img  alt="image" src="https://github.com/user-attachments/assets/172c79fb-2dab-4d43-947a-70e620413dbf" />
+
+
+### 2. Créer un LVM basé sur l’iSCSI
+
+- `Centre de données > Stockage > Ajouter > LVM`
+- Sélectionner le disque iSCSI comme stockage de base
+- Volume : 17
+- Activer l'option `Partagé`
+- Vérifier que "Nœuds" est réglé sur `Tous (Aucune restriction)`
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/1fab928b-ff55-4960-b072-a6aa726481cf" />
+
+
+## Validation
+
+Félicitations, le cluster Proxmox est maintenant complètement opérationnel !  
+Vous pouvez tester la migration de vos VM du précédent TP pour les répartir entre vos hyperviseurs et vérifier leur communication.
+
+### Tests à réaliser
+
+- Contrôler que vos machines arrivent à se "pinguer"
+- Migrer une de vos deux machines vers le nouvel hyperviseur : Clic droit > Migrer
+  - **Attention** : Choisir le nouvel LVM comme espace de stockage de destination !
+
+---
+
+
+
 
