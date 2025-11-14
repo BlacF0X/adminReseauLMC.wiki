@@ -186,7 +186,7 @@ centre de données > Options > Paramètres de migration
 - Activer l'option `Partagé`
 - Vérifier que "Nœuds" est réglé sur `Tous (Aucune restriction)`
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/1fab928b-ff55-4960-b072-a6aa726481cf" />
+<img  alt="image" src="https://github.com/user-attachments/assets/1fab928b-ff55-4960-b072-a6aa726481cf" />
 
 
 ## Validation
