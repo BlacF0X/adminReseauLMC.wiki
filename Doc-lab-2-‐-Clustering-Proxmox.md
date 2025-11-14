@@ -34,6 +34,9 @@ Le tableau suivant résume les détails des interfaces pour chaque hyperviseur.
 | hyps1701    | ens19     | stuVmNet       | bc:24:11:24:8d:4e | vmNet                  |
 | hyps1701    | ens20     | stuMig         | bc:24:11:10:fd:5b | mig                    |
 | hyps1701    | ens21     | stuSan         | bc:24:11:ee:12:12 | san                    |
+
+
+
 | hyps1702    | ens18     | stuMgm         | bc:24:11:64:9c:58 | vmbr0                  |
 | hyps1702    | ens19     | stuVmNet       | bc:24:11:ca:1b:f3 | vmNet                  |
 | hyps1702    | ens20     | stuMig         | bc:24:11:5e:b4:dc | mig                    |
