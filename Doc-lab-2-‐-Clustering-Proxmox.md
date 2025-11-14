@@ -24,21 +24,20 @@ Gateway et DNS Server restent 172.31.80.254 ( on ne le change pas )
 
 ![image](https://github.com/user-attachments/assets/1ae432eb-d96c-4268-ad0b-7bb9692ccd7c)
 
-## Network Interface Details
+## Tableau des Interfaces Réseau
 
-The following table summarizes the network interface details for each hypervisor.
+Le tableau suivant résume les détails des interfaces pour chaque hyperviseur.
 
-| Hyperviseur | Nom Linux | MAC Address       | Réseau Logique                 | Bridge Proxmox Associé |
-| :---------- | :-------- | :---------------- | :----------------------------- | :--------------------- |
-| hyps1701    | ens18     | bc:24:11:5b:2e:59 | stuMgm                         | vmbr0                  |
-| hyps1701    | ens19     | bc:24:11:24:8d:4e | stuVmNet                       | vmNet                  |
-| hyps1701    | ens20     | bc:24:11:10:fd:5b | stuMig                         | mig                    |
-| hyps1701    | ens21     | bc:24:11:ee:12:12 | stuSan                         | san                    |
-| hyps1702    | ens18     | bc:24:11:64:9c:58 | stuMgm                         | vmbr0                  |
-| hyps1702    | ens19     | bc:24:11:ca:1b:f3 | stuVmNet                       | vmNet                  |
-| hyps1702    | ens20     | bc:24:11:5e:b4:dc | stuMig                         | mig                    |
-| hyps1702    | ens21     | bc:24:11:ec:6d:4b | stuSan                         | san                    |
-
+| Hyperviseur | Nom Linux | Réseau Logique | MAC Address       | Bridge Proxmox Associé |
+| :---------- | :-------- | :------------- | :---------------- | :--------------------- |
+| hyps1701    | ens18     | stuMgm         | bc:24:11:5b:2e:59 | vmbr0                  |
+| hyps1701    | ens19     | stuVmNet       | bc:24:11:24:8d:4e | vmNet                  |
+| hyps1701    | ens20     | stuMig         | bc:24:11:10:fd:5b | mig                    |
+| hyps1701    | ens21     | stuSan         | bc:24:11:ee:12:12 | san                    |
+| hyps1702    | ens18     | stuMgm         | bc:24:11:64:9c:58 | vmbr0                  |
+| hyps1702    | ens19     | stuVmNet       | bc:24:11:ca:1b:f3 | vmNet                  |
+| hyps1702    | ens20     | stuMig         | bc:24:11:5e:b4:dc | mig                    |
+| hyps1702    | ens21     | stuSan         | bc:24:11:ec:6d:4b | san                    |
 
 ## Préparer les réseaux sur chacun des deux hyperviseurs hys1701 et hyps1702 
 
