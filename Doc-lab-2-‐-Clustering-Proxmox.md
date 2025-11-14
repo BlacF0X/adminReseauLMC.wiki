@@ -12,11 +12,14 @@ Students:
 
 pour ce labo, nous allons lier vos serveurs Proxmox en un cluster, configurer un espace de stockage accessible par tous via un SAN , puis utiliser soit ZFS  pour que Proxmox puisse utiliser cet espace afin d'y stocker vos machines virtuelles.
 
-###pre requis Déploiement du Second Hyperviseur
-Afin de former un cluster, il nous fallait un second nœud. Pour cela, j'ai commencé par préparer une nouvelle machine physique et installer proxmox dessus ;
+### pre requis Déploiement du Second Hyperviseur
+
+Afin de former un cluster, il nous fallait un second nœud. Pour cela, j'ai commencé par préparer une nouvelle machine physique et installer proxmox dessus :
 
 Hostname : hyps2702.lab.ephec-ti.be
+
 IP  : 172.31.80.117/24 (nous ajoutons 100 au dernier octet de l'IP du premier hyperviseur).
+
 Gateway et DNS Server restent 172.31.80.254 ( on ne le change pas )
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/1ae432eb-d96c-4268-ad0b-7bb9692ccd7c" />
