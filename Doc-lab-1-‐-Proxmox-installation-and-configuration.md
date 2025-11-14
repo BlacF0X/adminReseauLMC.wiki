@@ -140,3 +140,6 @@ Update
 
 We are currently stuck at the image selection step during the Debian installation on the VM.
 It seems to be a connection issue, but the root cause is still under investigation.
+
+
+_This document has been proofread and corrected (spelling & syntax) with the assistance of artificial intelligence _
