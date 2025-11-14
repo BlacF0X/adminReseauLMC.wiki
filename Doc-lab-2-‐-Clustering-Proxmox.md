@@ -147,7 +147,7 @@ voici nos linux bridges :
 ### Étape 4 : Appliquer la Configuration
 
 Une fois les trois ponts créés, un bouton **"Appliquer la configuration"** apparaîtra en haut. Cliquez dessus pour activer tous les changements réseau. Votre hyperviseur est maintenant prêt.
-```
+
 
 ## Création du Cluster
 
