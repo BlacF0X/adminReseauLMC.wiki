@@ -53,7 +53,7 @@ Ce pont est crucial pour la communication avec le stockage partagé. Il utiliser
 | **Ports du pont**      | `ensX`              | L'interface physique connectée au réseau `stuSan`.     |
 | **MTU**              | `9000`              | Active les Jumbo Frames pour de meilleures performances. |
 
-*Note : Remplacez `X` par votre GID (ou 1GID sur le 2ème serveur).*
+
 
 ***
 
@@ -62,7 +62,9 @@ Ce pont est crucial pour la communication avec le stockage partagé. Il utiliser
 Ce réseau sera exclusivement utilisé pour déplacer les machines virtuelles d'un hyperviseur à l'autre. Le fait de l'isoler évite de saturer le réseau de gestion ou de stockage.
 
 1.  Allez dans `Réseau` > `Créer` > `Pont Linux`.
+
 2.  Remplissez les champs comme suit :
+
 | Champ                | Valeur              | Rôle                                                 |
 | :------------------- | :------------------ | :--------------------------------------------------- |
 | **Nom**              | `migration`         | Identifiant du pont.                                 |
