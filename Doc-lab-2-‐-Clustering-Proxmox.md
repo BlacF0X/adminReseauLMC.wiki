@@ -136,6 +136,12 @@ hyp-2
 | **VLAN aware**       | `☑️ (Coché)`         | Permet au pont de comprendre et gérer les VLANs.     |
 
 
+voici nos linux bridges :
+
+
+![image2](https://github.com/user-attachments/assets/60cf5fd1-7d5e-403e-adda-50b4e2f4e419)
+![image1](https://github.com/user-attachments/assets/13b17497-1ed3-4)
+
 
 ***
 
