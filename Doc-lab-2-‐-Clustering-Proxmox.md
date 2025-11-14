@@ -160,3 +160,6 @@ Cluster Network (migration) (10.250.1.17/24).
 
 <img alt="image" src="https://github.com/user-attachments/assets/ba8c7f3d-98e3-4aff-9c29-270c1d44b7e6" />
 
+<img  alt="image" src="https://github.com/user-attachments/assets/a7684184-f7e5-4a02-8998-23a2d983fa90" />
+
+
