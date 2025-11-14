@@ -74,3 +74,23 @@ Ce réseau sera exclusivement utilisé pour déplacer les machines virtuelles d'
 *Note : Remplacez `X` par votre GID (ou 1GID sur le 2ème serveur).*
 
 ***
+
+### Étape 3 : Créer le Pont pour les VMs (`vmNet`)
+
+Ce pont agira comme un commutateur virtuel pour toutes vos machines virtuelles. En activant l'option "VLAN aware", il pourra trier et diriger le trafic vers les VMs en fonction des étiquettes VLAN. Il n'a pas besoin de sa propre adresse IP, car il ne fait que transmettre le trafic.
+
+1.  Allez dans `Réseau` > `Créer` > `Pont Linux`.
+2.  Remplissez les champs comme suit :
+
+| Champ                | Valeur              | Rôle                                                 |
+| :------------------- | :------------------ | :--------------------------------------------------- |
+| **Nom**              | `vmNet`             | Identifiant du pont.                                 |
+| **Ports du pont**      | `ensZ`              | L'interface physique connectée au réseau `stuVmNet`. |
+| **VLAN aware**       | `☑️ (Coché)`         | Permet au pont de comprendre et gérer les VLANs.     |
+
+***
+
+### Étape 4 : Appliquer la Configuration
+
+Une fois les trois ponts créés, un bouton **"Appliquer la configuration"** apparaîtra en haut. Cliquez dessus pour activer tous les changements réseau. Votre hyperviseur est maintenant prêt.
+```
