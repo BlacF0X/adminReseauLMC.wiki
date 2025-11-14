@@ -173,6 +173,10 @@ Then configure the cluster to use the migration network during migrations:
 - Verify machines can ping each other
 - Migrate one of two VMs to the new hypervisor: Right-click > Migrate
 
+<img alt="Screenshot_from_2025-11-14_14-42-47" src="https://github.com/user-attachments/assets/248c5052-3640-40e2-a6c3-253c061106ea" />
+
+
+
 ---
 
 _This document has been proofread and corrected (spelling & syntax) with the assistance of artificial intelligence to ensure clarity and linguistic accuracy._
