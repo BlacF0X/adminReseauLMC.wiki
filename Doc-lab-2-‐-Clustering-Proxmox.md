@@ -138,10 +138,8 @@ hyp-2
 
 voici nos linux bridges :
 
-
-![image2](https://github.com/user-attachments/assets/60cf5fd1-7d5e-403e-adda-50b4e2f4e419)
-
-![image1](https://github.com/user-attachments/assets/13b17497-1ed3-4)
+![image1](https://github.com/user-attachments/assets/c1da1b6a-1e31-44dd-a2fb-0e5b8a38eaa5)
+![image2](https://github.com/user-attachments/assets/3380167f-472b-4d36-be33-96ad4ba244d3)
 
 
 ***
