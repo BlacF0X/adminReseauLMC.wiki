@@ -153,9 +153,10 @@ Une fois les trois ponts créés, un bouton **"Appliquer la configuration"** app
 
 Initialisation sur hyps1701 : Via Datacenter > Cluster > Create Cluster, le cluster cluster-17 a été créé en utilisant le pont migration comme lien de communication.
 
-Jonction de hyps1702 : Les informations de jonction ont été copiées de hyps1701 et utilisées sur hyps1702 (Datacenter > Cluster > Join Cluster) pour lier le second nœud.
-
-Finalisation : Dans Datacenter > Options > Migration Settings, le réseau de migration a été explicitement défini sur 10.250.1.17/24 pour garantir l'utilisation du chemin dédié.
+Cluster Name : cluster-27.
+Cluster Network (migration) (10.250.1.17/24).
 
 ![image](https://github.com/user-attachments/assets/ea92928c-6779-48d3-9b62-6de4722f6e80)
+
+<img alt="image" src="https://github.com/user-attachments/assets/ba8c7f3d-98e3-4aff-9c29-270c1d44b7e6" />
 
