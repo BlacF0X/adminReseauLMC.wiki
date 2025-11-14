@@ -64,12 +64,23 @@ Ce pont est crucial pour la communication avec le stockage partagé. Il utiliser
 1.  Allez dans `Réseau` > `Créer` > `Pont Linux`.
 2.  Remplissez les champs comme suit :
 
+hyp-1
+
 | Champ                | Valeur              | Rôle                                                 |
 | :------------------- | :------------------ | :--------------------------------------------------- |
 | **Nom**              | `san`               | Identifiant du pont.                                 |
-| **Adresse IP / CIDR**  | `10.250.0.X/24`     | Adresse du serveur sur ce réseau.                    |
-| **Ports du pont**      | `ensX`              | L'interface physique connectée au réseau `stuSan`.     |
-| **MTU**              | `9000`              | Active les Jumbo Frames pour de meilleures performances. |
+| **Adresse IP / CIDR**  | `10.250.0.17/24`     | Adresse du serveur sur ce réseau.                    |
+| **Ports du pont**      | `ens21`              | L'interface physique connectée au réseau `stuSan`.     |
+
+
+hyp-2
+
+| Champ                | Valeur              | Rôle                                                 |
+| :------------------- | :------------------ | :--------------------------------------------------- |
+| **Nom**              | `san`               | Identifiant du pont.                                 |
+| **Adresse IP / CIDR**  | `10.250.0.117/24`     | Adresse du serveur sur ce réseau.                    |
+| **Ports du pont**      | `ens21`              | L'interface physique connectée au réseau `stuSan`.     |
+
 
 
 
@@ -79,17 +90,24 @@ Ce pont est crucial pour la communication avec le stockage partagé. Il utiliser
 
 Ce réseau sera exclusivement utilisé pour déplacer les machines virtuelles d'un hyperviseur à l'autre. Le fait de l'isoler évite de saturer le réseau de gestion ou de stockage.
 
-1.  Allez dans `Réseau` > `Créer` > `Pont Linux`.
 
-2.  Remplissez les champs comme suit :
+1.  Remplissez les champs comme suit :
+
+hyp-1
 
 | Champ                | Valeur              | Rôle                                                 |
 | :------------------- | :------------------ | :--------------------------------------------------- |
 | **Nom**              | `migration`         | Identifiant du pont.                                 |
-| **Adresse IP / CIDR**  | `10.250.1.X/24`     | Adresse du serveur sur ce réseau.                    |
-| **Ports du pont**      | `ensY`              | L'interface physique connectée au réseau `stuMig`.     |
+| **Adresse IP / CIDR**  | `10.250.1.17/24`     | Adresse du serveur sur ce réseau.                    |
+| **Ports du pont**      | `ens20`              | L'interface physique connectée au réseau `stuMig`.     |
 
-*Note : Remplacez `X` par votre GID (ou 1GID sur le 2ème serveur).*
+hyp-2
+
+| Champ                | Valeur              | Rôle                                                 |
+| :------------------- | :------------------ | :--------------------------------------------------- |
+| **Nom**              | `migration`         | Identifiant du pont.                                 |
+| **Adresse IP / CIDR**  | `10.250.1.117/24`     | Adresse du serveur sur ce réseau.                    |
+| **Ports du pont**      | `ens20`              | L'interface physique connectée au réseau `stuMig`.     |
 
 ***
 
