@@ -28,7 +28,7 @@ Gateway et DNS Server restent 172.31.80.254 ( on ne le change pas )
 
 The following table summarizes the network interface details for each hypervisor.
 
-| Hyperviseur | Nom Linux | MAC Address       | Réseau Logique (Bridge Parent) | Bridge Proxmox Associé |
+| Hyperviseur | Nom Linux | MAC Address       | Réseau Logique                 | Bridge Proxmox Associé |
 | :---------- | :-------- | :---------------- | :----------------------------- | :--------------------- |
 | hyps1701    | ens18     | bc:24:11:5b:2e:59 | stuMgm                         | vmbr0                  |
 | hyps1701    | ens19     | bc:24:11:24:8d:4e | stuVmNet                       | vmNet                  |
