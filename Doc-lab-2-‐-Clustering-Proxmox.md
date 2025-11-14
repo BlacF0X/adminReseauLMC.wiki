@@ -174,3 +174,6 @@ Ensuite : configurer le cluster pour utiliser le réseau de migration lors d'une
 - Migrer une des deux machines vers le nouvel hyperviseur : Clic droit > Migrer
 
 ---
+
+
+_This document has been proofread and corrected (spelling & syntax) with the assistance of artificial intelligence _
