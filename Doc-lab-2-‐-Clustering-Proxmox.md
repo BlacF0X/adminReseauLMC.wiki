@@ -26,10 +26,10 @@ Gateway et DNS Server restent 172.31.80.254 ( on ne le change pas )
 
 
 
-##1. Identifier mes interfaces
+## 1. Identifier mes interfaces
 Je vais dans Réseau et je repère les noms des interfaces physiques qui sont connectées aux réseaux stuSan, stuMig et stuVmNet.
 
-##2. Créer les ponts
+## 2. Créer les ponts
 Dans l'onglet Réseau, je clique sur Créer > Pont Linux pour chacun des ponts suivants :
 
 Pont san
@@ -60,7 +60,7 @@ Case à cocher : VLAN aware.
 
 IP : Je ne mets rien.
 
-##3. Appliquer
+## 3. Appliquer
 Une fois les 3 ponts créés, je clique sur Appliquer la configuration.
 
 
