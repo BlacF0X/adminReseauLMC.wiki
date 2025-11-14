@@ -189,16 +189,13 @@ centre de données > Options > Paramètres de migration
 <img  alt="image" src="https://github.com/user-attachments/assets/1fab928b-ff55-4960-b072-a6aa726481cf" />
 
 
-## Validation
-
-Félicitations, le cluster Proxmox est maintenant complètement opérationnel !  
-Vous pouvez tester la migration de vos VM du précédent TP pour les répartir entre vos hyperviseurs et vérifier leur communication.
 
 ### Tests à réaliser
 
-- Contrôler que vos machines arrivent à se "pinguer"
+- Contrôler que vos machines arrivent à se "ping"
 - Migrer une de vos deux machines vers le nouvel hyperviseur : Clic droit > Migrer
-  - **Attention** : Choisir le nouvel LVM comme espace de stockage de destination !
+  
+
 
 ---
 
