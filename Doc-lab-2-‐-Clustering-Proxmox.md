@@ -25,44 +25,50 @@ Gateway et DNS Server restent 172.31.80.254 ( on ne le change pas )
 ![image](https://github.com/user-attachments/assets/1ae432eb-d96c-4268-ad0b-7bb9692ccd7c)
 
 
-
-## 1. Identifier mes interfaces
-Je vais dans Réseau et je repère les noms des interfaces physiques qui sont connectées aux réseaux stuSan, stuMig et stuVmNet.
-
-## 2. Créer les ponts
-Dans l'onglet Réseau, je clique sur Créer > Pont Linux pour chacun des ponts suivants :
-
-Pont san
-
-Nom : san
-
-IP : 10.250.0.GID/24 (ou .1GID sur le 2ème serveur)
-
-Interface physique : Le nom de l'interface du réseau stuSan.
-
-MTU : 9000
-
-Pont migration
-
-Nom : migration
-
-IP : 10.250.1.GID/24 (ou .1GID sur le 2ème serveur)
-
-Interface physique : Le nom de l'interface du réseau stuMig.
-
-Pont vmNet
-
-Nom : vmNet
-
-Interface physique : Le nom de l'interface du réseau stuVmNet.
-
-Case à cocher : VLAN aware.
-
-IP : Je ne mets rien.
-
-## 3. Appliquer
-Une fois les 3 ponts créés, je clique sur Appliquer la configuration.
+## Préparer les réseaux sur chacun des deux hyperviseurs hys1701 et hyps1702 
 
 
+Objectif : Mettre en place des réseaux "spécialisés". D'après nos conversations précédentes, il s'agit de créer les ponts (bridges) suivants 
+
+Un pont pour le stockage (SAN).
+
+Un pont pour la migration des VMs.
+
+Un pont pour le trafic des machines virtuelles (VMs).
+
+Cette étape est cruciale avant de pouvoir lier les deux serveurs dans un cluster.
 
 
+### Étape 1 : Créer le Pont de Stockage (`san`)
+
+Ce pont est crucial pour la communication avec le stockage partagé. Il utilisera des *Jumbo Frames* (MTU 9000) pour optimiser les transferts de gros blocs de données.
+
+1.  Allez dans `Réseau` > `Créer` > `Pont Linux`.
+2.  Remplissez les champs comme suit :
+
+| Champ                | Valeur              | Rôle                                                 |
+| :------------------- | :------------------ | :--------------------------------------------------- |
+| **Nom**              | `san`               | Identifiant du pont.                                 |
+| **Adresse IP / CIDR**  | `10.250.0.X/24`     | Adresse du serveur sur ce réseau.                    |
+| **Ports du pont**      | `ensX`              | L'interface physique connectée au réseau `stuSan`.     |
+| **MTU**              | `9000`              | Active les Jumbo Frames pour de meilleures performances. |
+
+*Note : Remplacez `X` par votre GID (ou 1GID sur le 2ème serveur).*
+
+***
+
+### Étape 2 : Créer le Pont de Migration (`migration`)
+
+Ce réseau sera exclusivement utilisé pour déplacer les machines virtuelles d'un hyperviseur à l'autre. Le fait de l'isoler évite de saturer le réseau de gestion ou de stockage.
+
+1.  Allez dans `Réseau` > `Créer` > `Pont Linux`.
+2.  Remplissez les champs comme suit :
+| Champ                | Valeur              | Rôle                                                 |
+| :------------------- | :------------------ | :--------------------------------------------------- |
+| **Nom**              | `migration`         | Identifiant du pont.                                 |
+| **Adresse IP / CIDR**  | `10.250.1.X/24`     | Adresse du serveur sur ce réseau.                    |
+| **Ports du pont**      | `ensY`              | L'interface physique connectée au réseau `stuMig`.     |
+
+*Note : Remplacez `X` par votre GID (ou 1GID sur le 2ème serveur).*
+
+***
