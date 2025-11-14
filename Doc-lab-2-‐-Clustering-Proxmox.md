@@ -22,7 +22,7 @@ IP  : 172.31.80.117/24 (nous ajoutons 100 au dernier octet de l'IP du premier hy
 
 Gateway et DNS Server restent 172.31.80.254 ( on ne le change pas )
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/1ae432eb-d96c-4268-ad0b-7bb9692ccd7c" />
+![image](https://github.com/user-attachments/assets/1ae432eb-d96c-4268-ad0b-7bb9692ccd7c)
 
 
 
