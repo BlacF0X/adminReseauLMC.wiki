@@ -25,10 +25,44 @@ Pour gérer les images ISO volumineuses nécessaires à Windows Server :
 
 <img alt="image1" src="https://github.com/user-attachments/assets/33abb364-ecd1-4a41-9be4-70f4e33f772d" />
 
+<img alt="image3" src="https://github.com/user-attachments/assets/6140ad37-61ab-4e02-80ad-6aedf0b95d72" />
+
+
 
 ## Vlans
 Nous allons créés les vlans pour isoler le server et la station cliente :
 
+vlan 171 : server ( 10.17.1.0/24 ) 
+vlan 172 : client ( 10.17.2.0/24 ) 
+
+Server :
+
+<img alt="image4" src="https://github.com/user-attachments/assets/b1f71a45-a533-48ca-92df-586317dc67a1" />
+<img alt="image5" src="https://github.com/user-attachments/assets/b8ea2eda-2e08-43c3-98d5-fa6b83cf376d" />
+
+Client : 
+
+<img alt="image5" src="https://github.com/user-attachments/assets/bf287a9a-d845-4f7c-b46a-9016b6c473c0" />
+
+
+
+Apres Nous allons configurer nos vlans sur pfsenses ( activé dhcp , regle firewall pass any any : 
+
+
+<img alt="image7" src="https://github.com/user-attachments/assets/2da21545-dd56-493d-a0e6-2281c3bfb576" />
+
+<img alt="image8" src="https://github.com/user-attachments/assets/bf55e97a-5e02-46e1-81dc-34387742ee92" />
+
+<img alt="image9" src="https://github.com/user-attachments/assets/24031ff3-f84d-4259-b12f-ba4560937e05" />
+
+## ISO Téléchargement 
+
+Nous allons telcharger les deux images iso dans le stockage proxmos 
+
+**L'ISO d'installation de Windows Server 2025.**
+**L'ISO des pilotes VirtIO **
+
+<img alt="image9" src="https://github.com/user-attachments/assets/11f49e66-0afe-48fb-8719-b3f46a007edd" />
 
 
 
@@ -39,18 +73,24 @@ Nous avons déployé deux machines virtuelles distinctes situées dans des sous-
 *   Disque dur : 50 Go maximum (pour économiser le stockage).
 *   Pilotes : Utilisation des pilotes *virtio* pour de meilleures performances (ISO `virtio-win` monté durant l'installation).
 
-| Machine | Rôle | OS |
-| :--- | :--- | :--- |
-| **SRV-AD-01** | Contrôleur de Domaine (DC) | Windows Server 2025 |
-| **CLI-WIN-01** | Poste Client | Windows Server 2025 / 10 / 11 |
+<img alt="Screenshot_from_2025-11-24_17-15-37" src="https://github.com/user-attachments/assets/eb6ab304-48bd-48be-8180-942f6615847f" />
 
-## Configuration du Domaine
+<img alt="Screenshot_from_2025-11-24_17-15-35" src="https://github.com/user-attachments/assets/b9336577-5094-4586-94e8-8d2bcf542ff5" />
+
+<img alt="Screenshot_from_2025-11-24_17-15-42" src="https://github.com/user-attachments/assets/f497853b-4a0a-406c-8ebe-68302363765e" />
+
+<img alt="Capture d’écran du 2025-11-24 17-23-39" src="https://github.com/user-attachments/assets/c7b3a8ec-a752-4a21-b547-39535f7bc810" />
+
+
+
 
 ### Préparation du Serveur
 Sur la machine serveur, nous avons effectué les configurations initiales suivantes :
-*   Attribution d'un nom de serveur cohérent (ex: `AD-SRV-01`).
+*   Attribution d'un nom de serveur cohérent 
 *   Configuration du fuseau horaire.
 *   Mise en place d'une **adresse IP statique** correspondant à notre plan d'adressage.
+
+
 
 ### Installation des Rôles
 Nous avons installé les rôles nécessaires via le Gestionnaire de serveur :
