@@ -16,7 +16,21 @@ Avant de commencer l'installation, nous avons préparé l'environnement de virtu
 ### Modification du stockage
 Pour gérer les images ISO volumineuses nécessaires à Windows Server :
 1.  **Nettoyage :** Nous avons vidé et supprimé les espaces de stockage ZFS précédemment créés sur les disques locaux pour libérer de l'espace.
-2.  **Création de Directory :** Nous avons créé un nouvel espace de stockage de type "Directory" directement sur l'hyperviseur, puis nous l'avons référencé au niveau du Datacenter pour y stocker les ISOs.
+
+2. **Nettoyage (Wipe)** des disques physiques correspondants.
+
+3.  **Création de Directory :** Nous avons créé un nouvel espace de stockage de type "Directory" directement sur l'hyperviseur, puis nous l'avons référencé au niveau du Datacenter pour y stocker les ISOs.
+
+<img alt="image" src="https://github.com/user-attachments/assets/30675766-fadb-4e46-b068-abc18fb9e7a1" />
+
+<img alt="image1" src="https://github.com/user-attachments/assets/33abb364-ecd1-4a41-9be4-70f4e33f772d" />
+
+
+## Vlans
+Nous allons créés les vlans pour isoler le server et la station cliente :
+
+
+
 
 ## Installation des Machines Virtuelles (VM)
 Nous avons déployé deux machines virtuelles distinctes situées dans des sous-réseaux différents pour simuler un routage réel.
