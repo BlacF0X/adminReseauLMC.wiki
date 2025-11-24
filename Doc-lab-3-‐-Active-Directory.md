@@ -1,1 +1,5 @@
-Doc lab 3
+# Students
+
+- Breitenstein Lucas
+- Stocq Martin
+- Mertens Corentin
