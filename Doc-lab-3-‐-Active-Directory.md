@@ -83,6 +83,7 @@ Les pilotes pour le réseau NetKVM et la gestion de la mémoire Balloon ont  ét
 
 <img alt="Capture d’écran du 2025-11-24 17-23-39" src="https://github.com/user-attachments/assets/c7b3a8ec-a752-4a21-b547-39535f7bc810" />
 
+<img alt="9" src="https://github.com/user-attachments/assets/f9357986-36f6-40c7-aae1-74b4083dd8c7" />
 
 
 
