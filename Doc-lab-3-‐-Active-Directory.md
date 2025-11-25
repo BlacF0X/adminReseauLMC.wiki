@@ -136,10 +136,9 @@ Pour éviter d'utiliser les conteneurs par défaut, nous avons créé une hiéra
 *    **Groupes** (Pour les groupes de sécurité/distribution)
 *    **Ordinateurs** (Pour les machines jointes au domaine)
 
-### Création des entités
-1.  **Utilisateur :** Nous avons créé un compte utilisateur nominatif dans l'OU *Utilisateurs*.
-2.  **Groupe :** Nous avons créé un groupe de sécurité nommé `Students` dans l'OU *Groupes*.
-3.  **Association :** Nous avons ajouté notre utilisateur au groupe `Students`.
+<img  alt="image" src="https://github.com/user-attachments/assets/c661cdd9-3c26-4f92-85ad-73e58c777221" />
+<img  alt="image" src="https://github.com/user-attachments/assets/3bb380d5-ff71-4e82-aa69-5d68264a6b32" />
+
 
 ##  Jonction au Domaine (Poste Client)
 Sur la machine cliente :
@@ -148,12 +147,33 @@ Sur la machine cliente :
 3.  Une fois redémarrée, nous avons déplacé l'objet ordinateur de la machine cliente vers l'OU *Ordinateurs* sur le serveur.
 4.  Nous avons testé la connexion avec l'utilisateur créé précédemment.
 
+<img alt="image" src="https://github.com/user-attachments/assets/182fbc63-8b7e-4911-817e-593a302fb275" />
+
+
+<img  alt="image" src="https://github.com/user-attachments/assets/a9f7def4-b001-4af8-a784-5813a37a74e0" />
+
+
 ## Stratégies de Groupe (GPO)
 Nous avons centralisé la gestion des configurations via les GPO. Nous avons créé et lié des stratégies pour :
 
 *    **NTP :** Harmoniser l'heure sur tout le parc.
 *    **Mots de passe :** Définir une politique de complexité stricte.
-*    **RDP :** Autoriser la connexion Bureau à distance spécifiquement pour les membres du groupe `Students`.
+*    **RDP:** pour permettre aux membres de ce groupe de se connecter à distance.
+
+<img alt="image" src="https://github.com/user-attachments/assets/6c82eabc-10d0-4718-a3ff-7237e93574c5" />
+<img alt="image" src="https://github.com/user-attachments/assets/633cd564-5033-430f-b8a6-aa5d63585332" />
+<img alt="image" src="https://github.com/user-attachments/assets/18a3f68e-5407-4207-9b56-e15cb0ec57b7" />
+<img  alt="image" src="https://github.com/user-attachments/assets/aadda36c-72d6-482d-a2f5-3753a373c333" />
+<img  alt="image" src="https://github.com/user-attachments/assets/e346e21c-2e61-4005-a745-c8e76653a447" />
+<img alt="image" src="https://github.com/user-attachments/assets/2c364c86-b779-4836-b88f-f1a471ff5ae4" />
+
+
+
+
+
+
+
+
 
 ***
 
