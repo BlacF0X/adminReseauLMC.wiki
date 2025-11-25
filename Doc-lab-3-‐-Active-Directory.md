@@ -79,6 +79,8 @@ Nous avons déployé deux machines virtuelles distinctes situées dans des sous-
 
 <img alt="Screenshot_from_2025-11-24_17-15-42" src="https://github.com/user-attachments/assets/f497853b-4a0a-406c-8ebe-68302363765e" />
 
+Les pilotes pour le réseau (NetKVM) et la gestion de la mémoire (Balloon) ont également été installés.
+
 <img alt="Capture d’écran du 2025-11-24 17-23-39" src="https://github.com/user-attachments/assets/c7b3a8ec-a752-4a21-b547-39535f7bc810" />
 
 
