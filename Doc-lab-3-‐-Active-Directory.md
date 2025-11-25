@@ -89,11 +89,15 @@ Les pilotes pour le réseau NetKVM et la gestion de la mémoire Balloon ont  ét
 
 ### Préparation du Serveur
 Sur la machine serveur, nous avons effectué les configurations initiales suivantes :
+
 *   Attribution d'un nom de serveur cohérent 
 *   Configuration du fuseau horaire.
 *   Mise en place d'une **adresse IP statique** correspondant à notre plan d'adressage.
 
+<img  alt="90" src="https://github.com/user-attachments/assets/db9e87c7-ce01-46e8-b697-e9e98c379020" />
 
+
+<img  alt="99" src="https://github.com/user-attachments/assets/74ea8000-e36b-4d03-9cb8-3f8311a565da" />
 
 ### Installation des Rôles
 Nous avons installé les rôles nécessaires via le Gestionnaire de serveur :
@@ -101,6 +105,10 @@ Nous avons installé les rôles nécessaires via le Gestionnaire de serveur :
 *    DNS
 *    DHCP
 *    Partage de fichiers
+
+<img alt="80" src="https://github.com/user-attachments/assets/584f00bb-690f-4300-82ee-3737daa90590" />
+
+
 
 ### Promotion du Contrôleur de Domaine
 Une fois les rôles installés :
@@ -110,7 +118,14 @@ Une fois les rôles installés :
     ```
     dcdiag
     dcdiag /test:DNS
+
     ```
+
+
+<img  alt="00" src="https://github.com/user-attachments/assets/ef59b315-75ab-4668-92f7-c02988c023e1" />
+
+<img alt="image" src="https://github.com/user-attachments/assets/49b40fd7-5d7a-4f74-9b54-ffac876e4757" />
+
 
 ## Gestion des Objets (ADUC)
 Nous utilisons la console *Utilisateurs et ordinateurs Active Directory* pour structurer notre annuaire.
@@ -133,7 +148,7 @@ Sur la machine cliente :
 3.  Une fois redémarrée, nous avons déplacé l'objet ordinateur de la machine cliente vers l'OU *Ordinateurs* sur le serveur.
 4.  Nous avons testé la connexion avec l'utilisateur créé précédemment.
 
-## 🛡️ Stratégies de Groupe (GPO)
+## Stratégies de Groupe (GPO)
 Nous avons centralisé la gestion des configurations via les GPO. Nous avons créé et lié des stratégies pour :
 
 *    **NTP :** Harmoniser l'heure sur tout le parc.
