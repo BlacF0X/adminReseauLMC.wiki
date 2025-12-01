@@ -5,6 +5,18 @@
 - **Stocq Martin**
 - **Mertens Corentin**
 
+# Description des Composants Actifs
+
+
+(DC1) :
+Rôle : Contrôleur de domaine principal, DNS, DHCP.
+Détenteur initial des 5 rôles FSMO.
+
+ (DC2) :
+Nouveau : Serveur additionnel promu contrôleur de domaine.
+Rôle :  DNS secondaire.
+IP : 10.17.1.2 (DNS Primaire pointant vers 10.27.1.1).
+
 ## Introduction
 
 Dans ce quatrième laboratoire, nous approfondissons notre connaissance des services Active Directory, en nous concentrant spécifiquement sur les rôles **FSMO (Flexible Single Master Operation)**. L'objectif est de comprendre la fonction précise de chaque rôle, d'observer les conséquences de leur indisponibilité et d'apprendre à les transférer entre contrôleurs de domaine.
@@ -24,9 +36,17 @@ Pour simuler le transfert de rôles et la bascule (failover), nous avons dû ét
 Nous avons réutilisé notre machine cliente ou déployé une nouvelle VM pour agir en tant que DC secondaire.
 
 1. **Installation de l'OS :** Windows Server 2025.
-2. **Réseau :** Configuré dans le VLAN serveur (10.17.1.x).
+2. **Réseau :** Configuré dans le VLAN serveur (10.17.1.2).
 3. **Jonction au Domaine :** Joint au domaine existant `.lab`.
 4. **Promotion :** Installation des rôles AD DS et promotion du serveur en tant que Contrôleur de Domaine au sein de la forêt existante.
+
+<img  alt="image" src="https://github.com/user-attachments/assets/067b0d9a-06bd-4df3-8e52-4f7e63ae5b7f" />
+<img  alt="image" src="https://github.com/user-attachments/assets/3331b2ad-9e57-4543-8af8-6d54e195fde8" />
+
+
+
+
+
 
 ## Tests des Rôles FSMO
 
