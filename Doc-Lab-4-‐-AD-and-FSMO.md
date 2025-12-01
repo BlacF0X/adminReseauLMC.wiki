@@ -129,7 +129,7 @@ We can use the command `Move-ADDirectoryServerOperationMasterRole`.
 
 Move all roles to the specified server (Example: DC01)
 
-´´Move-ADDirectoryServerOperationMasterRole -Identity "stu" -OperationMasterRole 0,1,2,3,4´´´
+´´Move-ADDirectoryServerOperationMasterRole -Identity "stu17" -OperationMasterRole 0,1,2,3,4´´´
 
 
 Roles before:
