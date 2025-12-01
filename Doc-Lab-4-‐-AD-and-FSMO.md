@@ -48,6 +48,7 @@ Nous avons réutilisé notre machine cliente ou déployé une nouvelle VM pour a
 
 
 
+
 ## Tests des Rôles FSMO
 
 Nous avons réalisé une série de tests en éteignant délibérément le Contrôleur de Domaine détenant des rôles FSMO spécifiques afin d'en observer l'impact.
