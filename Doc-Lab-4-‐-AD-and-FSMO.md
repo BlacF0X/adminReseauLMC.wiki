@@ -51,7 +51,9 @@ We performed a series of tests by deliberately shutting down the Domain Controll
 
 * **Action:** Attempt to add a new attribute to the Active Directory schema via **ADSI Edit**.
 * **Observation:**
-  > *(Insert your error screenshot here)*
+  
+<img alt="image" src="https://github.com/user-attachments/assets/d165314f-a46c-438a-992d-7f36e205bd65" />
+
   
   The operation failed. The Schema Master is the only DC authorized to process updates to the directory structure (schema). Without it, no structural changes can be made.
 
@@ -60,7 +62,9 @@ We performed a series of tests by deliberately shutting down the Domain Controll
 
 * **Action:** Attempt to add a new domain to the forest via **Active Directory Domains and Trusts**.
 * **Observation:**
-  > *(Insert your error screenshot here)*
+  
+<img alt="image" src="https://github.com/user-attachments/assets/89719418-f01e-4465-b1d5-2fe2a6bd3d3f" />
+
   
   Creation failed. This role ensures the uniqueness of domain names in the forest. Without it, the forest cannot verify if the new domain name is valid and unique.
 
