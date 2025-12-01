@@ -99,8 +99,16 @@ Nous avons réalisé une série de tests en éteignant délibérément le Contr�
 **Scénario :** Le DC détenant le rôle *Maître d'Infrastructure* est hors ligne.
 
 * **Action :** Déplacement d'un utilisateur entre deux domaines différents et vérification des références via **ADSI Edit**.
-* **Observation :**
+* **Observation :
+
+Avant nous allons  basculer les rôles FSMO vers le second Contrôleur de Domaine :+1: 
+
+<img  alt="image" src="https://github.com/user-attachments/assets/4ea58c31-48ff-4804-86c0-aad36e3a1455" />
+
+et maitenant le Déplacement d'un utilisateur entre deux domaines différents et vérification des références via **ADSI Edit**.
   
+<img alt="image" src="https://github.com/user-attachments/assets/794e3388-8937-41a6-aba6-2d33f7d41862" />
+<img alt="image" src="https://github.com/user-attachments/assets/2e6bb65d-e793-4a8f-9acf-ea26ee1f9267" />
 
 
   
@@ -111,15 +119,39 @@ Nous avons réalisé une série de tests en éteignant délibérément le Contr�
 Nous avons documenté les étapes nécessaires pour basculer les rôles FSMO vers le second Contrôleur de Domaine en cas de maintenance ou de panne.
 
 ### Méthode 1 : Interface Graphique (Utilisateurs et ordinateurs AD / Domaines et approbations)
+
 1. Clic droit sur le domaine/icône -> **Maîtres d'opérations**.
 2. Sélectionner l'onglet du rôle concerné.
-3. Cliquer sur **Modifier**.
+3. Cliquer sur **Modifier**. et modifier le rid , pdc, , infrastructure 
+
+<img alt="image" src="https://github.com/user-attachments/assets/8e20c326-4c71-4e95-a34e-9f253d1c96ba" />
+
+
+<img alt="image" src="https://github.com/user-attachments/assets/66c41c50-a9d1-4171-89b2-deb57672b303" />
+
+<img  alt="image" src="https://github.com/user-attachments/assets/9dd40daa-862c-4ed2-9566-e7f787da6cdd" />
+
+Pour le rôle Maître d'attribution de noms de domaine :
+
+<img alt="image" src="https://github.com/user-attachments/assets/0046f8a2-c25d-42a4-b0fd-8dd24b4e3424" />
+
+
 
 ### Méthode 2 : PowerShell (Recommandée)
 Nous pouvons utiliser la commande `Move-ADDirectoryServerOperationMasterRole`.
 
-Déplacer tous les rôles vers le serveur spécifié (Exemple : DC02)
-Move-ADDirectoryServerOperationMasterRole -Identity "DC02" -OperationMasterRole 0,1,2,3,4
+Déplacer tous les rôles vers le serveur spécifié (Exemple : DC01)
+Move-ADDirectoryServerOperationMasterRole -Identity "stu" -OperationMasterRole 0,1,2,3,4
+
+les roles avant 
+
+<img  alt="image" src="https://github.com/user-attachments/assets/7bea9c3d-4261-4b08-986c-bad02f1bd9e9" />
+
+les roles apres la commande
+
+<img  alt="image" src="https://github.com/user-attachments/assets/05b05dc8-0d4e-46dd-99ae-e04f6017a4d0" />
+
+
 
 *Note : Les chiffres 0-4 correspondent respectivement à PDCEmulator, RIDMaster, InfrastructureMaster, SchemaMaster, et DomainNamingMaster.*
 
