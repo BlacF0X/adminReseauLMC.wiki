@@ -75,17 +75,23 @@ Nous avons réalisé une série de tests en éteignant délibérément le Contr�
 **Scénario :** Le DC détenant le rôle *Maître RID* est hors ligne.
 
 * **Action :** Tentative de création de 10 nouveaux utilisateurs via **Utilisateurs et ordinateurs Active Directory**.
-* **Observation :**
-  > *(Insérez votre capture d'écran ou résultat ici)*
+* **Observation :
+
+<img alt="image" src="https://github.com/user-attachments/assets/5e625cb4-b07e-4253-8f79-70b6b9807129" />
+
   
-  *Note :* La création peut fonctionner initialement si le DC local possède encore un pool de RIDs (Relative IDs). Cependant, une fois ce pool épuisé, aucun nouveau principal de sécurité (utilisateurs, groupes, ordinateurs) ne peut être créé tant que le Maître RID n'est pas de retour pour allouer un nouveau pool.
+  *Note :* La création  fonctionne initialement si le DC local possède encore un pool de RIDs 
 
 ### 4. Émulateur PDC (PDC Emulator)
+
 **Scénario :** Le DC détenant le rôle *Émulateur PDC* est hors ligne.
 
 * **Action :** Modification du mot de passe d'un utilisateur et vérification de la propagation.
 * **Observation :**
-  > *(Insérez votre capture d'écran ici)*
+  
+
+<img alt="image" src="https://github.com/user-attachments/assets/cf953281-d71f-41e5-b089-6b3b26b37671" />
+
   
   L'Émulateur PDC traite immédiatement les changements de mot de passe et gère les verrouillages de compte. Sans lui, la mise à jour des mots de passe peut prendre plus de temps à se répliquer, et des échecs d'authentification peuvent survenir dus à des problèmes de synchronisation horaire (le PDC étant aussi la source de temps).
 
@@ -94,7 +100,9 @@ Nous avons réalisé une série de tests en éteignant délibérément le Contr�
 
 * **Action :** Déplacement d'un utilisateur entre deux domaines différents et vérification des références via **ADSI Edit**.
 * **Observation :**
-  > *(Insérez votre capture d'écran ici)*
+  
+
+
   
   Ce rôle est responsable de la mise à jour des références aux objets situés dans d'autres domaines (objets fantômes). Sans lui, les appartenances aux groupes impliquant des utilisateurs d'autres domaines peuvent ne pas s'afficher correctement.
 
