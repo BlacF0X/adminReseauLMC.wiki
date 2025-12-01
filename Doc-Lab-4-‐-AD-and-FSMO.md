@@ -14,7 +14,7 @@
 **(DC2):**
 - **New:** Additional server promoted as a domain controller.
 - **Role:** Secondary DNS.
-- **IP:** 10.17.1.2 (Primary DNS pointing to 10.27.1.1).
+- **IP:** 10.17.1.3 (Primary DNS pointing to 10.27.1.1).
 
 ## Introduction
 
