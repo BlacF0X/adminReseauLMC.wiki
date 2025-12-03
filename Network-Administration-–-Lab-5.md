@@ -18,8 +18,26 @@ Déploiement d'une VM  Mise à jour du système après configuration de l'IP sta
 ## Étape 1 : Installation Docker
 
 ### 1. Commande pour installer docker compose et docker engine 
+``
+# 1. Télécharge et lance le script d'install officiel
+curl -fsSL https://get.docker.com | sudo sh
 
+# 2. Ajoute ton user au groupe (pour ne pas taper sudo à chaque fois)
+sudo usermod -aG docker $USER
 
+# 1. Mise à jour
+sudo apt update
+
+# 2. Installation directe (docker.io est le nom du paquet dans les dépôts Debian/Ubuntu)
+sudo apt install -y docker.io docker-compose-v2
+
+# 3. Active et démarre le service (parfois nécessaire avec cette méthode)
+sudo systemctl enable --now docker
+
+# 4. Ajoute ton user au groupe
+sudo usermod -aG docker $USER
+
+```
 
 ### 2. Installation des Dépendances
 
@@ -43,6 +61,16 @@ cd /opt
 sudo git clone https://github.com/librenms/librenms.git
 sudo chown -R librenms:librenms /opt/librenms
 sudo chmod 771 /opt/librenms
+
+
+docker compose up -d
+
+##Finalisation de l'installation (après avoir attendu 1-2 minutes) :
+
+docker compose exec --user librenms librenms php /opt/librenms/lnms migrate --force
+
+
+docker compose exec --user librenms librenms php validate.php
 ```
 
 Installation des dépendances PHP via Composer.
