@@ -18,7 +18,7 @@ Déploiement d'une VM  Mise à jour du système après configuration de l'IP sta
 ## Étape 1 : Installation Docker
 
 ### 1. Commande pour installer docker compose et docker engine 
-``
+``` 
 # 1. Télécharge et lance le script d'install officiel
 curl -fsSL https://get.docker.com | sudo sh
 
@@ -80,41 +80,6 @@ sudo su - librenms
 ./scripts/composer_wrapper.php install --no-dev
 exit
 ```
-
-### 5. Configuration du Serveur Web (Nginx)
-
-Création du fichier de configuration pour le site LibreNMS.
-
-```
-server {
-    listen 80;
-    server_name librenms.groupe-27.lab;
-    root /opt/librenms/html;
-    index index.php;
-
-    location / {
-        try_files $uri $uri/ /index.php?$query_string;
-    }
-
-    location ~ \.php$ {
-        include fastcgi_params;
-        fastcgi_pass unix:/var/run/php/php8.3-fpm.sock;
-        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-    }
-}
-```
-
-Activation et redémarrage des services.
-
-```
-sudo systemctl restart nginx php8.3-fpm
-```
-
-### 6. Configuration Initiale via l'Interface Web
-
-Accès à `http://10.27.1.3` pour suivre l'assistant d'installation web.
-
----
 
 ## Étape 2 : Configuration SNMP sur les Hôtes Proxmox
 
