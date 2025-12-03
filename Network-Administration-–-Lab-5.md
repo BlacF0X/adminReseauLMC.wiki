@@ -10,17 +10,16 @@
 
 Ce document décrit le déploiement d'une solution de monitoring d'infrastructure à l'aide de [LibreNMS](https://www.librenms.org/). L'objectif est de mettre en place une supervision centralisée de notre cluster Proxmox, en utilisant le protocole SNMP (*Simple Network Management Protocol*) pour collecter les métriques de performance et l'état des serveurs.
 
-
-
-## Étape 1 : Installation du Serveur LibreNMS
-
-### 1. Préparation du Système
+### 2. Préparation du Système
 
 Déploiement d'une VM  Mise à jour du système après configuration de l'IP statique (`10.17.0.100`) avec la passerelle (`10.17.0.254`)
 
-```
-sudo apt update && sudo apt upgrade -y
-```
+
+## Étape 1 : Installation Docker
+
+### 1. Commande pour installer docker compose et docker engine 
+
+
 
 ### 2. Installation des Dépendances
 
@@ -33,26 +32,8 @@ snmp snmpd python3-pymysql python3-dotenv python3-redis \
 python3-setuptools python3-pip rrdtool git
 ```
 
-### 3. Configuration de MariaDB
 
-Sécurisation de la base de données et création de l'utilisateur pour LibreNMS.
-
-```
-sudo mysql_secure_installation
-sudo mysql -u root -p
-```
-
-Une fois dans le shell MySQL :
-
-```
-CREATE DATABASE librenms CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'librenms'@'localhost' IDENTIFIED BY 'MotDePasseSecurise';
-GRANT ALL PRIVILEGES ON librenms.* TO 'librenms'@'localhost';
-FLUSH PRIVILEGES;
-EXIT;
-```
-
-### 4. Installation de LibreNMS
+### 3. Installation de LibreNMS
 
 Clonage du dépôt et configuration des permissions.
 
