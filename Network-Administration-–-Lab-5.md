@@ -16,7 +16,7 @@ Ce document décrit le déploiement d'une solution de monitoring d'infrastructur
 
 ### 1. Préparation du Système
 
-Déploiement d'une VM Ubuntu 24.04 LTS (2vCPU, 4GB RAM, 40GB disque). Mise à jour du système après configuration de l'IP statique (`10.27.1.3`).
+Déploiement d'une VM  Mise à jour du système après configuration de l'IP statique (`10.17.1.3`).
 
 ```
 sudo apt update && sudo apt upgrade -y
