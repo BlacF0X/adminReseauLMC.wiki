@@ -42,16 +42,6 @@ sudo usermod -aG docker $USER
 <img alt="image" src="https://github.com/user-attachments/assets/43954cb8-14c4-43a8-8361-0d32d96701b6" />
 
 
-### 2. Installation des Dépendances
-
-Installation de la pile web (Nginx, PHP) et des outils SNMP.
-
-```
-sudo apt install -y nginx mariadb-server mariadb-client php-fpm php-cli \
-php-mysql php-gd php-snmp php-curl php-json php-mbstring php-xml \
-snmp snmpd python3-pymysql python3-dotenv python3-redis \
-python3-setuptools python3-pip rrdtool git
-```
 
 
 ### 3. Installation de LibreNMS
@@ -75,14 +65,27 @@ docker compose exec --user librenms librenms php /opt/librenms/lnms migrate --fo
 
 docker compose exec --user librenms librenms php validate.php
 ```
+Partie 5 : Configuration des hôtes Proxmox pour le monitoring
 
-Installation des dépendances PHP via Composer.
+A. Mise à jour des dépôts Proxmox
+Pour pouvoir installer les paquets nécessaires au monitoring, les deux hyperviseurs (hyps1701 et hyps1702) ont été basculés sur les dépôts publics gratuits de Proxmox (dépôt pve-no-subscription).​
 
-```
-sudo su - librenms
-./scripts/composer_wrapper.php install --no-dev
-exit
-```
+Désactivation des dépôts “Enterprise”
+Depuis l’interface web Proxmox (Updates → Repositories), toutes les entrées pointant vers enterprise.proxmox.com ont été désactivées sur chaque nœud, ce qui revient à commenter les fichiers /etc/apt/sources.list.d/pve-enterprise.sources et /etc/apt/sources.list.d/ceph.sources.​
+
+Ajout du dépôt “No-Subscription”
+Toujours dans Updates → Repositories, un dépôt Proxmox VE no-subscription a été ajouté, ce qui crée un fichier de configuration /etc/apt/sources.list.d/proxmox.sources contenant le dépôt pve-no-subscription pointant vers http://download.proxmox.com/debian/pve.​
+Les dépôts Ceph en no-subscription sont restés désactivés, car Ceph n’est pas utilisé dans ce labo.​
+
+Mise à niveau complète des hôtes
+Une fois les dépôts configurés, une mise à jour complète a été réalisée sur chaque hyperviseur :
+
+bash
+apt clean
+apt update
+apt dist-upgrade -y
+apt autoremove -y
+reboot
 
 ## Étape 2 : Configuration SNMP sur les Hôtes Proxmox
 
