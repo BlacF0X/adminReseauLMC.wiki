@@ -39,6 +39,9 @@ sudo usermod -aG docker $USER
 
 ```
 
+<img alt="image" src="https://github.com/user-attachments/assets/43954cb8-14c4-43a8-8361-0d32d96701b6" />
+
+
 ### 2. Installation des Dépendances
 
 Installation de la pile web (Nginx, PHP) et des outils SNMP.
