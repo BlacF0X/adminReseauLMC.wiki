@@ -1,4 +1,4 @@
-# Lab 5 Documentation - Group 27
+# Lab 5 Documentation - Group 17
 
 **Author:** Martin Stocq  , Lucas Breitenstein , Corentin Mertens 
 
@@ -83,7 +83,9 @@ Finalize installation (wait 1–2 minutes)
 ```
 docker compose exec --user librenms librenms php /opt/librenms/lnms migrate --force
 ```
+
 Validate installation
+
 ´´´
 docker compose exec --user librenms librenms php validate.php
 ´´´
