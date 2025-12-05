@@ -1,132 +1,132 @@
-# Documentation du Labo 5 - Groupe 27
+# Lab 5 Documentation - Group 27
 
-**Auteurs** : Martin Stocq
+**Author:** Martin Stocq  , Lucas Breitenstein , Corentin Mertens 
 
 ---
 
 ## Infrastructure
 
-### 1. Introduction et Objectif
+### 1. Introduction and Objective
 
-Ce document décrit le déploiement d'une solution de monitoring d'infrastructure à l'aide de [LibreNMS](https://www.librenms.org/). L'objectif est de mettre en place une supervision centralisée de notre cluster Proxmox, en utilisant le protocole SNMP (*Simple Network Management Protocol*) pour collecter les métriques de performance et l'état des serveurs.
+This document describes the deployment of an infrastructure monitoring solution using [LibreNMS](https://www.librenms.org/).  
+The goal is to set up centralized monitoring of the **Proxmox** cluster using **SNMP** (*Simple Network Management Protocol*) to collect performance metrics and server status data.
 
-### 2. Préparation du Système
+### 2. System Preparation
 
-Déploiement d'une VM debian Mise à jour du système après configuration de l'IP statique (`10.17.0.100`) avec la passerelle (`10.17.0.254`)
+Deploy a **Debian** virtual machine, then update the system after configuring a static IP address (`10.17.0.100`) and gateway (`10.17.0.254`).
 
+---
 
-## Étape 1 : Installation Docker
+## Step 1: Docker Installation
 
-### 1. Commande pour installer docker compose et docker engine 
-``` 
-# 1. Télécharge et lance le script d'install officiel
-curl -fsSL https://get.docker.com | sudo sh
+### 1. Install Docker Engine and Docker Compose
 
-# 2. Ajoute ton user au groupe (pour ne pas taper sudo à chaque fois)
+1. Download and run the official installation script:
+´´´
+curl -fsSL https://get.docker.com/ | sudo sh
+´´´
+
+2. Add your user to the Docker group (to avoid using sudo):
+
+´´´
 sudo usermod -aG docker $USER
-
-# 1. Mise à jour
-sudo apt update
-
-# 2. Installation directe (docker.io est le nom du paquet dans les dépôts Debian/Ubuntu)
-sudo apt install -y docker.io docker-compose-v2
-
-# 3. Active et démarre le service (parfois nécessaire avec cette méthode)
-sudo systemctl enable --now docker
-
-# 4. Ajoute ton user au groupe
-sudo usermod -aG docker $USER
-
 ```
+
+
+3. Update the system:
+```
+sudo apt update
+``
+
+
+4. Install Docker from Debian/Ubuntu repositories :
+```
+sudo apt install -y docker.io docker-compose-v2
+```
+
+5. Enable and start the Docker service:
+```
+sudo systemctl enable --now docker
+```
+
+6. Add your user to the Docker group if not already done:
+```
+sudo usermod -aG docker $USER
+```
+
 
 <img alt="image" src="https://github.com/user-attachments/assets/43954cb8-14c4-43a8-8361-0d32d96701b6" />
 
+---
 
+### 2. Install LibreNMS
 
+Clone the official repository and configure permissions:
 
-### 3. Installation de LibreNMS
-
-Clonage du dépôt et configuration des permissions.
-
-```
+``
 sudo useradd librenms -d /opt/librenms -M -r -s /usr/bin/bash
 cd /opt
 sudo git clone https://github.com/librenms/librenms.git
 sudo chown -R librenms:librenms /opt/librenms
 sudo chmod 771 /opt/librenms
-
-
-docker compose up -d
-
-##Finalisation de l'installation (après avoir attendu 1-2 minutes) :
-
-docker compose exec --user librenms librenms php /opt/librenms/lnms migrate --force
-
-
-docker compose exec --user librenms librenms php validate.php
 ```
 
-## Étape 2 : Configuration SNMP sur les Hôtes Proxmox
+launch your docker comsose 
 
-### 1. Installation du Démon SNMP
+```
+docker compose up -d
+``
 
-Sur chaque hôte Proxmox, installation du service `snmpd`.
+Finalize installation (wait 1–2 minutes)
+```
+docker compose exec --user librenms librenms php /opt/librenms/lnms migrate --force
+```
+Validate installation
+´´´
+docker compose exec --user librenms librenms php validate.php
+´´´
 
+
+---
+
+## Step 2: SNMP Configuration on Proxmox Hosts
+
+### 1. Install the SNMP Daemon
 ```
 apt-get install -y snmpd
 ```
 
-### 2. Configuration du Service SNMP
+### 2. Configure SNMP Service
 
-Édition du fichier `/etc/snmp/snmpd.conf` pour autoriser le serveur LibreNMS.
-
-```
-# Interface d'écoute
-agentaddress udp:161
-
-# Community string (read-only)
-rocommunity public 10.27.1.3
-
-# Informations système
-syslocation "Datacenter Groupe-27"
-syscontact "admin@groupe-27.lab"
-```
-
-> **Note** : La directive `rocommunity` définit une communauté en lecture seule (`public`) accessible uniquement depuis l'IP du serveur LibreNMS.
-
-### 3. Activation et Test
-
-Redémarrage et activation du service.
+Edit the `/etc/snmp/snmpd.conf` file to allow access from the LibreNMS server:
 
 ```
+rocommunity public 10.17.0.2 
+sysLocation "EPHEC - Labo Reseaux"
+sysContact m.stocq@students.ephec.be
+
+```
+
+
+### 3. Enable and Restart SNMP Service
+
 systemctl restart snmpd
 systemctl enable snmpd
-```
 
-Test de connectivité depuis le serveur LibreNMS.
-
-```
-snmpwalk -v2c -c public 10.27.1.10 SNMPv2-MIB::sysDescr.0
-```
 
 ---
 
-## Étape 3 : Ajout des Hôtes dans LibreNMS
+## Step 3: Add Proxmox Hosts to LibreNMS
 
-### 1. Ajout via l'Interface Web
+### 1. Add via the Web Interface
 
-Dans LibreNMS, aller dans **Devices → Add Device**.
+In LibreNMS, go to **Devices → Add Device** and register your Proxmox hosts for monitoring.
 
-*   **Hostname or IP** : `10.27.1.10`
-*   **SNMP Version** : `v2c`
-*   **Community** : `public`
-*   **Port** : `161`
-
-### 2. Vérification
-
-Après ajout, vérifier que le statut de l'hôte est "Up" et que les informations sont correctement découvertes. Répéter l'opération pour le second hôte (`10.27.1.11`).
+<img alt="image" src="https://github.com/user-attachments/assets/53150365-f911-446e-8011-f55c7712459e" />
 
 ---
+
+
 
 ## Synthèse des Concepts SNMP
 
