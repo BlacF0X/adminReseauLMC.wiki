@@ -22,24 +22,25 @@ Deploy a **Debian** virtual machine, then update the system after configuring a 
 ### 1. Install Docker Engine and Docker Compose
 
 1. Download and run the official installation script:
-´´´
+
+```
 curl -fsSL https://get.docker.com/ | sudo sh
-´´´
+```
 
 2. Add your user to the Docker group (to avoid using sudo):
 
-´´´
+```
 sudo usermod -aG docker $USER
 ```
+
 
 
 3. Update the system:
 ```
 sudo apt update
-``
-
-
+```
 4. Install Docker from Debian/Ubuntu repositories :
+
 ```
 sudo apt install -y docker.io docker-compose-v2
 ```
@@ -63,7 +64,7 @@ sudo usermod -aG docker $USER
 
 Clone the official repository and configure permissions:
 
-``
+```
 sudo useradd librenms -d /opt/librenms -M -r -s /usr/bin/bash
 cd /opt
 sudo git clone https://github.com/librenms/librenms.git
@@ -75,9 +76,10 @@ launch your docker comsose
 
 ```
 docker compose up -d
-``
+```
 
 Finalize installation (wait 1–2 minutes)
+
 ```
 docker compose exec --user librenms librenms php /opt/librenms/lnms migrate --force
 ```
