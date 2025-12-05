@@ -111,10 +111,10 @@ sysContact m.stocq@students.ephec.be
 
 
 ### 3. Enable and Restart SNMP Service
-
+```
 systemctl restart snmpd
 systemctl enable snmpd
-
+```
 
 ---
 
@@ -128,35 +128,6 @@ In LibreNMS, go to **Devices → Add Device** and register your Proxmox hosts fo
 
 ---
 
-
-
 ## Synthèse des Concepts SNMP
 
-### OID et MIB
-
-*   **OID (Object Identifier)** : Identifiant numérique unique d'une métrique (ex: `1.3.6.1.2.1.1.1.0`).
-*   **MIB (Management Information Base)** : Base de données hiérarchique qui traduit les OID en noms lisibles.
-
-### Authentification et Community
-
-*   **SNMPv1/v2c** utilise une **community string** (mot de passe en clair) pour l'authentification.
-    *   `rocommunity` : Read-only (lecture seule).
-    *   `rwcommunity` : Read-write (lecture/écriture).
-
-### Les Avantages de SNMPv3
-
-SNMPv3 apporte la sécurité manquante aux versions précédentes :
-*   **Authentification** forte (MD5/SHA) avec noms d'utilisateurs.
-*   **Chiffrement** (AES/DES) pour la confidentialité des données.
-*   **Intégrité** des messages pour éviter leur modification en transit.
-
-### SNMP Traps
-
-Un **Trap** est une notification envoyée activement par l'agent (Proxmox) vers le serveur (LibreNMS) lorsqu'un événement survient (ex: panne disque), sans attendre que le serveur l'interroge. C'est un mécanisme "push" qui permet une réactivité immédiate.
-
----
-
-## Conclusion
-
-Ce laboratoire a permis de déployer une solution de monitoring complète pour notre infrastructure Proxmox. La maîtrise des concepts SNMP est fondamentale pour assurer une supervision efficace et sécurisée.
-```
+.. ( a faire )
