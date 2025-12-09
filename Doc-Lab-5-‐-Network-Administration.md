@@ -132,4 +132,47 @@ In LibreNMS, go to **Devices → Add Device** and register your Proxmox hosts fo
 
 ## Synthèse des Concepts SNMP
 
-.. ( a faire )
+
+### OID and MIB
+
+To start, MIB stands for Management Information Base, and OID stands for Object Identifier.
+
+First, you need to know that every piece of information regarding a device's state (such as CPU temperature) possesses a specific numerical address. This address is a long sequence of numbers (e.g., 1.4.5.6.4.3.2...) called the OID. It allows for locating a variable within the equipment's hierarchy. However, since this sequence of numbers is quite complicated to remember, we use a text file named MIB. The MIB acts as a dictionary or translator; its role is to convert the incomprehensible numeric OID into a readable name. For example, it tells us that the OID .1.3.6.1.2.1.1.3.0 actually corresponds to sysUpTime. Therefore, without the MIB, we cannot understand what the OID data corresponds to.
+
+### Authentication and Community
+
+SNMP operates on a trust system called a "community string." Concretely, this is a sort of shared password passed from the supervision server to the equipment to obtain the right to read or write information. There are two types of rights: Read-only and Read-write (which allows for configuration changes).
+
+The major problem with this system is that this community string travels across the network. Therefore, anyone capable of intercepting the traffic can read the password and potentially take control of the equipment.
+
+### The Benefits of SNMPv3
+
+Version 3 (SNMPv3) was added to address critical security flaws, finally bringing principles of integrity, authentication, and confidentiality. Unlike v2, which used a simple shared string, v3 introduces the concept of real users (User-based Security Model), where each connection is authenticated by a username and password.
+
+However, its major asset lies in its ability to encrypt exchanges, rendering the data unreadable. Basically, where SNMPv2 is fast but risky, SNMPv3 is secure and indispensable for any exposed environment.
+
+### SNMP Traps
+
+Most of the time, SNMP functions in a "Polling" mode: the server regularly queries the equipment. However, if a serious event occurs between two queries, the equipment cannot wait for the next question to report it: it spontaneously sends a packet called a Trap.
+
+A Trap is an unsolicited message sent by the agent to the manager to signal an immediate alert. It is a bit like a fire alarm: you don't wait for the firefighters to call to tell them the building is burning; the building warns the firefighters. Note that a standard Trap (UDP) does not await a response, unlike an "Inform," which requires an acknowledgment of receipt to ensure the alert was truly received.
+
+
+
+### Capture SNMPv2c :
+
+<img alt="image" src="https://github.com/user-attachments/assets/4f1695cd-2cab-4cd0-b1d1-5f9570daf9b1" />
+
+As shown in the selected area within the packet details (at the bottom), the community string travels in clear text over the network. Here, we can distinctly read the password 'public'.
+
+### Capture SNMPv3 :
+
+<img alt="image" src="https://github.com/user-attachments/assets/3525cd0e-f637-4db6-88e0-45ec98169a4b" />
+
+By analyzing the packet details (lower section), we can observe that Wireshark is unable to decode the actual content of the request (OID, values). The data is masked behind the privKey Unknown field, which proves that encryption (Privacy) is active and protects sensitive information against network eavesdropping.
+
+### Capture to illustrate the concept of TRAP :
+
+<img alt="Capture d’écran du 2025-12-09 00-29-43" src="https://github.com/user-attachments/assets/13b1ec44-5572-4e58-bf01-3bef728b8176" />
+
+This capture illustrates an SNMP Trap sent spontaneously by the agent to port 162 (visible at the bottom). The ICMP error that follows confirms that it was indeed the agent that took the initiative to send this alert without waiting to be polled by the server.
